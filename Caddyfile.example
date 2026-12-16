@@ -1,0 +1,9 @@
+patchlanternstudio.com {
+	root * /srv/patch-lantern
+	encode zstd gzip
+	file_server
+}
+
+patchlanternstudio.co.uk {
+	redir https://patchlanternstudio.com{uri} permanent
+}
