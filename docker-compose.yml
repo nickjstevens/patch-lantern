@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   builder:
     build:
@@ -10,4 +8,4 @@ services:
       - PGID=0
     volumes:
       - /root/patch-lantern:/built_site
-    command: sh -c "cp -r /app/dist/. /built_site/"
+    restart: "no"
