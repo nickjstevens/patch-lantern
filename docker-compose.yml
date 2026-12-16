@@ -1,8 +1,13 @@
+version: '3.8'
+
 services:
   builder:
     build:
       context: .
       dockerfile: Dockerfile
+    environment:
+      - PUID=0
+      - PGID=0
     volumes:
       - /root/patch-lantern:/built_site
-    restart: "no"
+    command: sh -c "cp -r /app/dist/. /built_site/"
